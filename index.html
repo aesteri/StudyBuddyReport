@@ -5,11 +5,413 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project 2 Report</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 800px; margin: 40px auto; padding: 0 16px; line-height: 1.6; color: #222; }
+    :root {
+      --bg: #ffffff; --fg: #222; --muted: #5a5f6a; --border: #d4d7dd;
+      --th-bg: #eef0f4; --link: #1a5fd0; --code-bg: #f3f4f6; --accent: #3b3f8f;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #16181d; --fg: #e4e6ea; --muted: #a0a6b1; --border: #3a3e47;
+        --th-bg: #23262d; --link: #7fb0ff; --code-bg: #23262d; --accent: #b6b9ff;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 860px; margin: 40px auto; padding: 0 16px; line-height: 1.6; color: var(--fg); background: var(--bg); }
+    a { color: var(--link); }
+    h1 { margin-bottom: 0.2em; }
+    h2 { margin-top: 2.2em; padding-bottom: 0.2em; border-bottom: 1px solid var(--border); }
+    h3 { margin-top: 1.6em; }
+    h4 { margin-top: 1.4em; color: var(--muted); }
+    .byline { color: var(--muted); margin-top: 0; }
+    nav.toc { border: 1px solid var(--border); border-radius: 8px; padding: 12px 20px; margin: 24px 0; }
+    nav.toc ol { margin: 0.4em 0; padding-left: 1.4em; }
+    .table-wrap { overflow-x: auto; margin: 0.6em 0 1.2em; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.93em; }
+    th, td { border: 1px solid var(--border); padding: 6px 10px; text-align: left; vertical-align: top; }
+    th { background: var(--th-bg); }
+    caption { caption-side: top; text-align: left; font-style: italic; color: var(--muted); padding-bottom: 6px; }
+    figure { margin: 1.2em 0 1.6em; }
+    figure img { display: block; max-width: 100%; height: auto; margin: 0 auto; background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 8px; }
+    figure.tall img { max-height: 900px; }
+    figcaption { font-style: italic; color: var(--muted); margin-top: 6px; font-size: 0.93em; }
+    code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+    .evidence { font-size: 0.93em; }
+    .evidence strong { color: var(--accent); }
   </style>
 </head>
 <body>
-  <h1>Project 2 Report</h1>
-  <p>TBD</p>
+  <h1>StudyBuddy: Project 2 Report</h1>
+  <p class="byline">Group 18 · Christine, Sanjjith, Ananya, Joanne, Eric · CS3300 · Dec 8, 2026</p>
+
+  <nav class="toc">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#intro">Introduction and Background</a></li>
+      <li><a href="#tech">Software Technologies and Tool Rationale</a></li>
+      <li><a href="#requirements">Requirements and MMFs</a></li>
+      <li><a href="#architecture">Architecture and Design</a></li>
+      <li><a href="#patterns">Design Patterns</a></li>
+      <li><a href="#ai">AI-Assisted Implementation and Agentic Workflow</a></li>
+      <li><a href="#testing">Testing Strategy, Execution and AI Tool Analysis</a></li>
+      <li><a href="#deployment">Deployment and Delivery</a></li>
+      <li><a href="#challenges">Challenges and Innovations</a></li>
+      <li><a href="#outcomes">Project Outcomes and Evaluation</a></li>
+      <li><a href="#future">Future Directions</a></li>
+      <li><a href="#contributions">Contributions</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <h2 id="intro">1. Introduction and Background</h2>
+  <p>StudyBuddy is a study companion integrating AI that is designed to help students study more efficiently using their own course materials. Users can upload documents and organize them into collections for their courses to generate personalized flashcards, have spaced repetition study sessions, and ask questions about their uploaded materials. The primary target users are any students who want a more efficient and organized approach to studying.</p>
+  <p>Our project addresses the issues that can come about when students are trying to learn and understand content. It often takes a significant time to manually create study resources, search through lecture slides, and organize course materials rather than actively learning the content. StudyBuddy addresses this problem by providing a centralized platform that automates study resource generation and supports long term knowledge retention. Additionally, the project provides an opportunity to explore AI integration, RAG, document processing, agentic software engineering, and software design patterns in a practical application. There are four Minimum Marketable Features (MMFs) which include uploading and organizing course materials, AI generated flashcards, spaced repetition review, and document based question answering with source citations.</p>
+  <p>We will follow an Agile development approach, dividing the project into sprints with specific deliverables and milestones. Tasks will be assigned and tracked through GitHub Issues, and regular team meetings will be held to discuss progress and coordinate development. We will use a feature based branching strategy in GitHub, which will require pull requests and peer reviews before merging changes into the main branch. GitHub Actions will automate linting and testing to maintain code quality throughout development.</p>
+  <p>Currently, there are existing applications such as Quizlet or Anki that have similar components of StudyBuddy. Quizlet offers flashcard generation and interactive study tools, while Anki uses spaced-repetition algorithms to improve long-term knowledge retention. StudyBuddy aims to combine these capabilities into a single course-oriented platform. By integrating document organization, editable AI-generated flashcards, spaced-repetition scheduling, and source-cited question answering, StudyBuddy provides students with a unified study experience while emphasizing personalization, organization, and the reliability of AI-generated content.</p>
+
+  <!-- 2 -->
+  <h2 id="tech">2. Software Technologies and Tool Rationale</h2>
+  <h3>2.1 Technology Stack</h3>
+  <p>StudyBuddy uses a lightweight client-server architecture with an HTML, CSS, and JavaScript frontend and a TypeScript, Node.js, and Express backend. This stack reduces framework complexity while supporting modular development, static type checking, and REST API communication.</p>
+  <p>MongoDB serves as the primary application data store, while PostgreSQL with pgvector supports semantic document retrieval. This separation allows each database to handle its respective workload efficiently. Document-processing libraries extract text from PDF, PPTX, and Markdown files into a standardized representation that supports flashcard generation and source citations.</p>
+  <p>Google App Engine provides managed application hosting, while Firestore with MongoDB compatibility and Cloud SQL provide production database infrastructure. Docker supports consistent local development environments, and GitHub Actions automates testing and deployment.</p>
+
+  <h3>2.2 AI Tool Selection</h3>
+  <p>Our AI tool selection builds on our experiences from Project 1. OpenAI was selected to power flashcard generation, embeddings, and document-based question answering because of our previous experience integrating it into natural-language search functionality.</p>
+  <p>Claude was selected for its strengths in architectural reasoning, debugging, and test generation. Claude Code supported multi-file implementation, regression testing, and defect resolution throughout development.</p>
+  <p>Gemini was initially selected for code generation and parser testing based on its performance in Project 1. However, the final bounded agentic workflow used Cursor in agent mode, which provided integrated repository inspection, code editing, and test execution. Human review and automated testing were used to verify AI-generated implementations.</p>
+
+  <h3>2.3 Technology Summary</h3>
+  <div class="table-wrap">
+  <table>
+    <caption>Table 2.1. Technologies and tools used in StudyBuddy.</caption>
+    <thead><tr><th>Technology / Tool</th><th>Purpose / Where Used</th><th>Rationale</th></tr></thead>
+    <tbody>
+      <tr><td>HTML, CSS, JavaScript</td><td>Frontend (all MMFs)</td><td>Simplicity</td></tr>
+      <tr><td>TypeScript, Node.js, Express</td><td>Backend and REST APIs</td><td>Type safety and modularity</td></tr>
+      <tr><td>Multer, pdfjs-dist, JSZip, fast-xml-parser</td><td>Document processing (MMF 1)</td><td>Format-specific extraction</td></tr>
+      <tr><td>MongoDB, JWT</td><td>Application storage and sessions</td><td>Flexible persistence and access control</td></tr>
+      <tr><td>PostgreSQL / pgvector</td><td>Semantic retrieval (MMFs 1, 4)</td><td>Vector similarity search</td></tr>
+      <tr><td>OpenAI</td><td>Embeddings, flashcards, and Q&amp;A</td><td>Prior integration experience</td></tr>
+      <tr><td>Claude Code</td><td>Implementation and debugging</td><td>Architectural reasoning</td></tr>
+      <tr><td>Gemini</td><td>Planned parser and test design</td><td>Code-generation capabilities</td></tr>
+      <tr><td>Cursor</td><td>Agentic implementation (MMF 1)</td><td>Integrated coding workflow</td></tr>
+      <tr><td>Vitest, Supertest, V8</td><td>Testing and coverage</td><td>Automated verification</td></tr>
+      <tr><td>Docker Compose, GitHub Actions</td><td>Local infrastructure and CI/CD</td><td>Reproducibility and automation</td></tr>
+      <tr><td>App Engine, Firestore, Cloud SQL</td><td>Production hosting and storage</td><td>Managed infrastructure</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="evidence"><strong>Evidence:</strong>
+    <a href="https://github.com/hguo334/StudyBuddy/blob/main/apps/api/package.json">Backend dependencies</a>,
+    <a href="https://github.com/hguo334/StudyBuddy/tree/main/apps/api/src">Backend source</a>,
+    <a href="https://github.com/hguo334/StudyBuddy/blob/main/deploy/app.yaml">Deployment configuration</a></p>
+
+  <!-- 3 -->
+  <h2 id="requirements">3. Requirements and MMFs</h2>
+  <p>StudyBuddy grew out of a problem students meet before they can study at all: their slides, notes, and handmade study aids lie scattered across sources. File upload was placed first because both flashcard generation and question answering depend on having source material that's readable and correctly numbered. Flashcards then turned that material into something students could edit and keep, while spaced repetition gave saved decks a reason to be reopened. Question answering offered a further way to work with the same notes. Practice quizzes remained a stretch goal, and we left them out of v2.0 instead of presenting them as a fifth delivered feature.</p>
+  <p>The functional requirements spanned course and document management, card generation and editing, review scheduling, and answers with source citations. They also called for predictable errors when a file or a model output was invalid, reliable page references, and access checks that prevent one user's requests from reaching another user's data. Signed sessions are issued in the demo, but identities aren't verified: two people who enter the same name can see the same data. The deployment is therefore suited to sample course material rather than private notes. Whole-document flashcard generation was also limited to at most ten pages per request, so any longer document must be split into multiple decks.</p>
+  <div class="table-wrap">
+  <table>
+    <caption>Table 1. Minimum marketable features and their acceptance criteria.</caption>
+    <thead><tr><th>MMF</th><th>User story and acceptance criteria</th><th>Final status</th></tr></thead>
+    <tbody>
+      <tr><td>1. Upload and organize course materials</td><td>As a student, I want all the files for a course in one place. I can upload PDFs, PPTX files and Markdown, browse extracted text by page or slide, and get a clear error for invalid files. Course and document requests are scoped by signed session.</td><td>Core flow complete. Name-based demo sign-in does not provide real account isolation.</td></tr>
+      <tr><td>2. AI-generated flashcards</td><td>As a student, I want to turn selected notes into cards without copying every question by hand. Generated question-and-answer pairs link to source pages. I can edit, add or remove cards before saving. A failed generation leaves existing decks unchanged.</td><td>Core flow complete. There is a 10-page limit per request; longer documents require multiple decks.</td></tr>
+      <tr><td>3. Spaced-repetition review</td><td>As a student, I want to spend time on cards I am likely to forget. I can review a deck, rate cards Again, Hard, Good or Easy, and see the due count reflect scheduled reviews.</td><td>Complete in v2.0. The scheduler uses an SM-2-style approach.</td></tr>
+      <tr><td>4. Ask questions about notes</td><td>As a student, I want answers I can verify against the material from my course. Search stays in the selected course and returns answers citing document pages or a ‘not found in your notes’ fallback when the notes do not support a response.</td><td>Complete in v2.0, subject to the same demo sign-in limitation.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="evidence"><strong>Evidence:</strong> <a href="https://github.com/hguo334/StudyBuddy/releases/tag/v2.0">v2.0 release notes</a>.</p>
+
+  <!-- 4 -->
+  <h2 id="architecture">4. Architecture and Design</h2>
+  <h3>4.1 System Architecture</h3>
+  <p>StudyBuddy follows a modular client-server architecture, with an HTML, CSS, and JavaScript frontend communicating with a TypeScript and Express backend through REST APIs. The backend is divided into feature-specific modules for document processing, flashcard generation, spaced-repetition scheduling, and question answering.</p>
+  <p>MongoDB stores application data, including courses, documents, flashcards, and review states, while PostgreSQL with pgvector supports semantic document retrieval. External OpenAI requests are handled by the backend, keeping API credentials separate from the client.</p>
+  <p>This architecture separates presentation, application logic, and persistence, allowing individual components to be developed, tested, and maintained independently without the deployment complexity of microservices.</p>
+  <figure class="tall">
+    <img src="images/fig-4-1-system-architecture.png" alt="StudyBuddy system architecture: student, presentation layer, Express application layer with five feature modules, PostgreSQL/pgvector and MongoDB persistence, and the OpenAI API" loading="lazy">
+    <figcaption>Figure 4.1. Overall system architecture of StudyBuddy, illustrating the presentation, application, and persistence layers and external AI services.</figcaption>
+  </figure>
+  <p class="evidence"><strong>Evidence:</strong>
+    <a href="https://github.com/hguo334/StudyBuddy/tree/main/apps/api/src">Backend architecture</a>,
+    <a href="https://github.com/hguo334/StudyBuddy/blob/main/apps/api/src/server.ts">Application entry point</a></p>
+
+  <h3>4.2 Deployment Architecture</h3>
+  <p>StudyBuddy is deployed on Google App Engine using a Node.js 24 runtime and F2 instances. Firestore with MongoDB compatibility provides application persistence, while Cloud SQL hosts PostgreSQL and pgvector.</p>
+  <p>GitHub Actions automates testing and deployment. New application versions undergo readiness checks before receiving production traffic, reducing the risk of deploying unsuccessful changes. Workload Identity Federation enables authentication to Google Cloud without storing long-lived service-account credentials.</p>
+  <figure class="tall">
+    <img src="images/fig-4-2-deployment.png" alt="Deployment pipeline from GitHub through GitHub Actions, tests and Workload Identity Federation to App Engine, Firestore and Cloud SQL" loading="lazy">
+    <figcaption>Figure 4.2. Google Cloud deployment architecture and automated CI/CD workflow.</figcaption>
+  </figure>
+  <p class="evidence"><strong>Evidence:</strong>
+    <a href="https://github.com/hguo334/StudyBuddy/blob/main/deploy/app.yaml">App Engine configuration</a>,
+    <a href="https://github.com/hguo334/StudyBuddy/blob/main/.github/workflows/cd.yml">Deployment workflow</a></p>
+
+  <h3>4.3 UML Sequence Diagram: Spaced-Repetition Review</h3>
+  <p>The spaced-repetition workflow demonstrates the interaction between the frontend, API, scheduling logic, and persistence layer. When a student begins a review session, the backend retrieves due flashcards and calculates preview intervals for each difficulty rating.</p>
+  <p>After a rating is submitted, the scheduler calculates the updated review state using an SM-2-style algorithm. The database stores the new state through a conditional update, preventing concurrent requests from silently overwriting newer review information.</p>
+  <figure>
+    <img src="images/fig-4-3-review-sequence.png" alt="UML sequence diagram of a review session between the Review UI, Review Router, MongoReviewStore, Review Scheduler and MongoDB, including the 409 conflict path" loading="lazy">
+    <figcaption>Figure 4.3. UML sequence diagram illustrating the spaced-repetition review workflow from the user interface to database persistence.</figcaption>
+  </figure>
+  <p class="evidence"><strong>Evidence:</strong>
+    <a href="https://github.com/hguo334/StudyBuddy/blob/main/apps/api/src/review-routes.ts">Review routes</a>,
+    <a href="https://github.com/hguo334/StudyBuddy/blob/main/apps/api/src/review-scheduler.ts">Review scheduler</a>,
+    <a href="https://github.com/hguo334/StudyBuddy/blob/main/apps/api/src/review-store.ts">Review store</a></p>
+
+  <h3>4.4 Key Design Decisions and Alternatives</h3>
+  <div class="table-wrap">
+  <table>
+    <caption>Table 4.1. Architectural decisions, alternatives, and engineering trade-offs.</caption>
+    <thead><tr><th>Decision</th><th>Alternative</th><th>Rationale and impact</th></tr></thead>
+    <tbody>
+      <tr><td>Modular monolith</td><td>Microservices</td><td>Simplifies development and deployment but limits independent scaling.</td></tr>
+      <tr><td>Vanilla JavaScript</td><td>React / Next.js</td><td>Reduces dependencies but requires manual UI state management.</td></tr>
+      <tr><td>MongoDB and pgvector</td><td>Single database</td><td>Separates application persistence from semantic retrieval but increases infrastructure complexity.</td></tr>
+      <tr><td>Retrieval-augmented generation</td><td>Direct LLM prompting</td><td>Supports source-grounded answers but introduces retrieval overhead.</td></tr>
+      <tr><td>Deterministic scheduling</td><td>AI-based scheduling</td><td>Provides predictable, testable behavior without external API calls.</td></tr>
+      <tr><td>Conditional database updates</td><td>Unconditional writes</td><td>Prevents conflicting review updates but requires conflict handling.</td></tr>
+      <tr><td>Managed App Engine</td><td>Self-managed infrastructure</td><td>Reduces operational overhead but introduces runtime constraints.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Overall, the architecture prioritizes maintainability, testability, and manageable deployment complexity within the project's scope. Remaining limitations include reliance on external AI services, maintaining two databases, and the absence of production-grade identity verification.</p>
+
+  <!-- 5 -->
+  <h2 id="patterns">5. Design Patterns</h2>
+  <p>StudyBuddy incorporates several software design patterns to reduce coupling between components, improve testability, and support future extensions. Three primary patterns used in the application are Factory, Strategy, and Adapter.</p>
+
+  <h3>5.1 Factory Pattern: Document Parsing</h3>
+  <p><strong>Problem and rationale:</strong> StudyBuddy supports multiple document formats, each requiring different parsing logic. Embedding format-specific processing directly into the upload route would increase coupling and make additional formats difficult to introduce.</p>
+  <p><strong>Implementation:</strong> The Simple Factory pattern centralizes parser selection through the <code>createDocumentParser()</code> function. Based on the file extension, it returns a PDF, PPTX, or Markdown parser. Each concrete parser implements the common <code>DocumentParser</code> interface and returns standardized <code>ParsedPage</code> objects.</p>
+  <figure>
+    <img src="images/fig-5-1-factory.png" alt="Class diagram: ParserFactory creates PdfParser, PptxParser and MarkdownParser, which implement DocumentParser and produce ParsedPage" loading="lazy">
+    <figcaption>Figure 5.1. Factory pattern for selecting document parsers through a shared interface.</figcaption>
+  </figure>
+  <p><strong>Impact and drawbacks:</strong> This pattern improves maintainability by separating format selection from parsing logic. Additional document formats can be supported without modifying the broader upload workflow. Individual parsers can also be tested independently. However, introducing a new format still requires updating the factory, and the common output structure may limit format-specific information.</p>
+  <p class="evidence"><strong>Evidence:</strong>
+    <a href="https://github.com/hguo334/StudyBuddy/blob/main/apps/api/src/parsers/factory.ts">Parser factory</a>,
+    <a href="https://github.com/hguo334/StudyBuddy/blob/main/apps/api/src/parsers/types.ts">DocumentParser interface</a></p>
+
+  <h3>5.2 Strategy Pattern: Flashcard Generation</h3>
+  <p><strong>Problem and rationale:</strong> Relying exclusively on OpenAI for flashcard generation would introduce API costs, external dependencies, and nondeterministic behavior during development and testing.</p>
+  <p><strong>Implementation:</strong> The Strategy pattern enables interchangeable flashcard-generation implementations through the <code>FlashcardGenerator</code> interface. The <code>OpenAIFlashcardGenerator</code> provides AI-generated flashcards, while the <code>OfflineFlashcardGenerator</code> uses deterministic processing. The <code>generatorFromEnv()</code> function selects the appropriate implementation based on environment configuration.</p>
+  <figure>
+    <img src="images/fig-5-2-strategy.png" alt="Class diagram: FlashcardRouter uses the FlashcardGenerator interface; GeneratorConfig selects OpenAIFlashcardGenerator or OfflineFlashcardGenerator, which produce DraftCard" loading="lazy">
+    <figcaption>Figure 5.2. Strategy pattern supporting interchangeable flashcard-generation algorithms.</figcaption>
+  </figure>
+  <p><strong>Impact and drawbacks:</strong> Separating generation algorithms from API logic improves extensibility and allows developers to test the flashcard workflow without an OpenAI API key. New generation strategies can be introduced through the existing interface. However, different strategies may produce significantly different content quality, meaning offline tests cannot fully evaluate production AI performance.</p>
+  <p class="evidence"><strong>Implementation evidence:</strong>
+    <a href="https://github.com/hguo334/StudyBuddy/blob/main/apps/api/src/flashcard-types.ts">Generator interface</a>,
+    <a href="https://github.com/hguo334/StudyBuddy/blob/main/apps/api/src/generator-config.ts">Strategy selection</a>,
+    <a href="https://github.com/hguo334/StudyBuddy/blob/main/apps/api/src/flashcard-generator.ts">OpenAI generator</a>,
+    <a href="https://github.com/hguo334/StudyBuddy/blob/main/apps/api/src/offline-generator.ts">Offline generator</a></p>
+
+  <h3>5.3 Adapter Pattern: AI Question Answering</h3>
+  <p><strong>Problem and rationale:</strong> External AI providers have service-specific request formats, response structures, and configuration requirements. Directly integrating these details into the question-answering workflow would increase coupling to a particular provider.</p>
+  <p><strong>Implementation:</strong> The Adapter pattern isolates OpenAI-specific communication through the <code>QuestionAnswerProvider</code> interface. The <code>OpenAIQuestionAnswerProvider</code> translates application-level questions and retrieved document sources into external API requests and converts the resulting responses into the application's expected format.</p>
+  <figure class="tall">
+    <img src="images/fig-5-3-adapter.png" alt="Class diagram: QuestionAnswering uses QuestionAnswerProvider; OpenAIQuestionAnswerProvider implements it, accepts AnswerSource and adapts the OpenAI API" loading="lazy">
+    <figcaption>Figure 5.3. Adapter pattern isolating OpenAI-specific communication behind the QuestionAnswerProvider interface.</figcaption>
+  </figure>
+  <p><strong>Impact and drawbacks:</strong> This pattern improves maintainability by centralizing provider-specific logic and enables future integration of alternative AI providers without substantially modifying the question-answering workflow. However, differences in provider capabilities and response quality may require additional validation and interface changes.</p>
+  <p class="evidence"><strong>Evidence:</strong>
+    <a href="https://github.com/hguo334/StudyBuddy/blob/main/apps/api/src/question-answering.ts">Provider interface and question-answering logic</a>,
+    <a href="https://github.com/hguo334/StudyBuddy/blob/main/apps/api/src/question-answer-provider.ts">OpenAI adapter</a></p>
+
+  <h3>5.4 Overall Evaluation</h3>
+  <p>The three patterns address different sources of complexity within StudyBuddy. Factory separates object creation from document processing, Strategy separates interchangeable generation algorithms from application logic, and Adapter isolates external AI dependencies. Together, these patterns improve modularity, maintainability, and testability while establishing extension points for future development.</p>
+
+  <!-- 6 -->
+  <h2 id="ai">6. AI-Assisted Implementation and Agentic Workflow</h2>
+  <p>Two coding agents did most of our AI-assisted implementation. Cursor in agent mode built the MMF 1 parsing and upload backend as our bounded agentic task. Claude Code, running in VS Code, handled later MMF 1 work: splitting it into reviewable pull requests, rebuilding those PRs when they missed main, and fixing two defects found in browser testing. AI-assisted test design is covered in Section 7.</p>
+
+  <h4>Examples: prompts, AI output and manual changes</h4>
+  <p>Table 6.1 lists three Claude Code tasks with the prompt we gave, what the agent produced and what we did ourselves. The download fix (<a href="https://github.com/hguo334/StudyBuddy/pull/48">PR #48</a>) shows the pattern best. A browser check had found that Open returned a JSON-quoted base64 string instead of the file, for every file type. Eric reproduced it by hand: Chrome could not load the PDF even though the stored copy began with a valid <code>%PDF-</code> header, so the stored BSON Binary object had to be reaching Express and being sent as JSON. With the cause known, the prompt could name both the fix and the proof, and most of the agent's work was verification. The bug had survived because the original unit test used an in-memory fake store that returned real bytes, so an AI-written test passed while every real download was broken.</p>
+  <div class="table-wrap">
+  <table>
+    <caption>Table 6.1. Prompts, AI output and human contributions in three Claude Code tasks.</caption>
+    <thead><tr><th>Task and prompt (excerpt)</th><th>AI output</th><th>Human contribution</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Download fix (<a href="https://github.com/hguo334/StudyBuddy/pull/48">#48</a>):</strong> <em>“Use promoteBuffers: true on the file query… Add a regression test using real MongoDB and the HTTP download endpoint… Confirm the test fails on main before the fix.”</em></td><td>A real-MongoDB test that failed on main, then the one-option fix; one outdated unit test updated; 275 tests passed; a PDF opened and was deleted in Chrome. A separate file-name encoding bug was reported rather than fixed (fixed later in #50).</td><td>Reproduced the bug and found its cause; set the acceptance test; reviewed the diff.</td></tr>
+      <tr><td><strong>Status label (<a href="https://github.com/hguo334/StudyBuddy/pull/49">#49</a>):</strong> <em>“Verify how the backend assigns this status, then show ‘Saved · Not indexed’ for that case… add a regression check that distinguishes the two.”</em></td><td>Traced <code>pending_upload</code> to one code path (saved, not indexed); changed the label; added a <code>node:vm</code> test that fails on main only for that status; 277 tests passed.</td><td>Required backend verification before any UI change; chose the label.</td></tr>
+      <tr><td><strong>Stacked PRs (<a href="https://github.com/hguo334/StudyBuddy/pull/43">#43</a>–<a href="https://github.com/hguo334/StudyBuddy/pull/46">#46</a>):</strong> <em>“I forgot to change destination branches for the stacked PRs. Think of a plan to fix that.”</em></td><td>Found that #38–#41 had merged into their parent branches, not main; proposed a rebuilt stack or one catch-up PR; cherry-picked onto new branches without force-pushing, resolved a conflict with #36, and re-ran tests on each branch.</td><td>Caused the mis-merge by not retargeting the PRs; chose the rebuild; controls merge order.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>Effect on productivity and quality</h4>
+  <p>We kept no time logs, so we cannot report a measured time saving; Table 6.2 lists what the transcripts and PRs let us count. Prompts that named the fix and its acceptance test needed no correction rounds, while the open-ended Cursor prompt needed a plan revision and a second test run. The time we lost came from process rather than code: rebuilding four PRs after our mis-merge, and a 45-minute wait for CI during a GitHub Actions outage.</p>
+  <div class="table-wrap">
+  <table>
+    <caption>Table 6.2. Productivity and quality evidence.</caption>
+    <thead><tr><th>Measure</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Prompt iterations and manual corrections</td><td>#48 and #49: one prompt, and no edits to the agent's code before the drafts opened. Stack recovery: three prompts. Cursor task: two prompts and two required plan changes.</td></tr>
+      <tr><td>Tests added</td><td>The suite grew from 261 to 274 tests with the rebuilt stack, then to 275 and 277 on the #48 and #49 branches. Every fix came with a test first shown to fail without it (#44–#46, #48, #49).</td></tr>
+      <tr><td>Defects caught</td><td>Downloads broken for every file type; a status label stuck on “Uploading…”; garbled non-ASCII file names (reported, fixed later in #50).</td></tr>
+      <tr><td>Defects and rework introduced</td><td>The stack mis-merge (four PRs re-landed); a brittle unit test that pinned exact query arguments; an empty-DOCX crash in Cursor's first run (5 of 6 tests passed).</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>Bounded agentic workflow</h4>
+  <p>Table 6.3 summarizes the one task we delegated to an agent end to end.</p>
+  <div class="table-wrap">
+  <table>
+    <caption>Table 6.3. Summary of the bounded agentic workflow.</caption>
+    <thead><tr><th>Element</th><th>Summary</th></tr></thead>
+    <tbody>
+      <tr><td>Task</td><td>MMF 1 backend: a shared parser interface, format parsers, a factory that selects them, an upload endpoint storing text by page, slide or section, and tests. Frontend excluded.</td></tr>
+      <tr><td>Tool</td><td>Cursor in agent mode: one agent able to search, edit and run tests in the repository, without access to production data, a browser or API keys.</td></tr>
+      <tr><td>Outcome</td><td>Plan approved once it validated magic bytes and returned uniform HTTP 400 errors. The first test run passed 5 of 6 (an empty DOCX crashed the parser); after a 0-byte check, 6 of 6. The final PR failed one build check before it merged.</td></tr>
+      <tr><td>Human oversight</td><td>Feature request and fixtures written before the agent started (the first request proved too broad and went through several teammates for feedback), line-by-line diff review against a checklist, and merge approval.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>Where AI helped, where it failed, and how we verified it</h4>
+  <p>Agents did best on narrow changes with a mechanically checkable result, on error-prone repository work such as cherry-picks and conflict resolution, and on exercising the real system end to end, which found defects our unit tests had missed. They did worst where a test relied on a fake, on edge cases such as empty files, and on process: neither the agent's handoff of the original stack nor our own review noted that stacked PRs must be retargeted before merging. We accepted AI-generated code only after four checks:</p>
+  <ul>
+    <li><strong>Red before green:</strong> a new test had to fail on main or the parent branch, for the reason given in the bug report.</li>
+    <li><strong>Real dependencies:</strong> storage fixes were tested against a real MongoDB container, not the in-memory fake.</li>
+    <li><strong>Full suite, CI and browser:</strong> all tests had to pass locally and in GitHub Actions, and fixes users can see were repeated in Chrome.</li>
+    <li><strong>Human review and merge:</strong> agents worked in separate worktrees and stopped at draft PRs; a teammate reviewed the diff and merged it.</li>
+  </ul>
+
+  <!-- 7 -->
+  <h2 id="testing">7. Testing Strategy, Execution and AI Tool Analysis</h2>
+  <h3>Test strategy</h3>
+  <p>Testing of StudyBuddy proceeded at three levels. At the unit level, Vitest covered decisions that could be checked in isolation, including parser selection, response validation and review scheduling. Supertest exercised the Express routes by issuing requests and inspecting the status, the response and the stored state, while integration tests traced longer paths such as generating, saving and retrieving flashcards. Deployment checks assessed the staged build and its readiness before it served traffic. The offline generator and fixture documents made many checks repeatable without depending on live model responses; those checks don't establish the quality of answers produced by the production model.</p>
+
+  <h3>Test cases and results</h3>
+  <p>On commit <code>218004a</code>, the API unit run passed all 335 tests in 22 files. V8 measured 78.68% statement coverage, 74.72% branch coverage, 66.36% function coverage and 81.52% line coverage. These are unit-suite figures, not integration, browser or production coverage. The unit run took 24.04 seconds. That is test execution time, not the time spent writing the tests.</p>
+  <div class="table-wrap">
+  <table>
+    <caption>Table 2. Representative StudyBuddy unit cases on commit 218004a.</caption>
+    <thead><tr><th>Case</th><th>Expected result</th><th>Actual result</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://github.com/hguo334/StudyBuddy/blob/218004a/apps/api/tests/whitebox_test/unit/document-upload.test.ts">Malformed PDF</a></td><td>HTTP 400; nothing stored.</td><td>Pass: returned 400 and did not save the file.</td></tr>
+      <tr><td><a href="https://github.com/hguo334/StudyBuddy/blob/218004a/apps/api/tests/whitebox_test/unit/routes-generate.test.ts">R2.a: generate flashcards</a></td><td>Return draft cards with source pages without saving a deck.</td><td>Pass: returned drafts with source pages; nothing saved.</td></tr>
+      <tr><td><a href="https://github.com/hguo334/StudyBuddy/blob/218004a/apps/api/tests/whitebox_test/unit/review-scheduler.test.ts">S1.f: Again on a learned card</a></td><td>Count a lapse, reset the card, and schedule it 10 minutes later.</td><td>Pass: all three assertions held.</td></tr>
+      <tr><td><a href="https://github.com/hguo334/StudyBuddy/blob/218004a/apps/api/tests/whitebox_test/unit/embeddings.test.ts">Incomplete embedding response</a></td><td>Reject malformed or incomplete provider output with a clear error.</td><td>Pass: rejected the invalid response.</td></tr>
+      <tr><td><a href="https://github.com/hguo334/StudyBuddy/blob/218004a/apps/api/tests/whitebox_test/unit/question-answering.test.ts">Course-scoped question</a></td><td>Send only relevant, course-scoped sources to the answer provider.</td><td>Pass: verified retrieval scope and supplied sources.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Black-box and white-box testing</h3>
+  <p>Black-box testing starts with the behavior the student can observe: uploading a bad PDF should show an error without saving anything, a failed card generation should not alter a saved deck, and a question the notes cannot answer should get a fallback rather than a guess. The parser workflow proposed Gemini for generating and reviewing fixture-based cases, so the team could check expected text and page positions without relying on the parser’s implementation. White-box testing asks what branches those cases actually reach. The flashcard generator and deployment checks, for instance, test specific paths that a single successful demo would never hit.</p>
+
+  <h3>AI-assisted versus developer-led testing</h3>
+  <p>Although AI assistance proved valuable for proposing variations and drafting assertions, a lengthy suite of passing tests was insufficient. One regression identified missing OpenAI embedding results: a sparse array appeared complete to a check using <code>.some()</code>, since that method overlooks holes. A separate deployment regression evaluates how the script handles a traffic share expressed as 1.0 instead of 1. Reviewers could maintain focus in both tests by verifying they failed when the underlying behavior was broken. The project didn't record comparable authoring times, separate coverage, or defect counts by authorship, so it can't assert a measured speed or coverage advantage for AI-written tests.</p>
+  <div class="table-wrap">
+  <table>
+    <caption>Table 3. What the project evidence shows about the two testing approaches.</caption>
+    <thead><tr><th>Dimension</th><th>AI-assisted testing</th><th>Developer-led testing and verification</th></tr></thead>
+    <tbody>
+      <tr><td>Authoring time</td><td>Drafted scenarios and assertions. No comparable person-time recorded.</td><td>Time went into fixture expectations, review and debugging. No comparable person-time recorded.</td></tr>
+      <tr><td>Defects and edge cases</td><td>Useful for proposing format, range and failure cases. No complete AI-only defect count.</td><td>Code and log review exposed the sparse-array validation issue and the 1 versus 1.0 traffic check; regressions pin the expected behavior.</td></tr>
+      <tr><td>Coverage</td><td>No AI-only coverage run. The combined unit suite covered 74.72% of branches.</td><td>No human-only baseline; combined coverage should not be attributed to either method alone.</td></tr>
+      <tr><td>Maintainability</td><td>Generated assertions needed review to confirm they tested behavior rather than repeating setup or implementation.</td><td>Shared fixtures and branch IDs make intent easier to trace. Intentionally breaking protected behavior is a check that a regression test matters.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="evidence"><strong>Evidence:</strong>
+    <a href="https://github.com/hguo334/StudyBuddy/commit/218004a">tested commit</a> ·
+    <a href="https://github.com/hguo334/StudyBuddy/tree/218004a/apps/api/tests/whitebox_test">unit and integration suites</a> ·
+    <a href="https://github.com/hguo334/StudyBuddy/blob/218004a/.github/workflows/ci.yml">pull-request CI</a> ·
+    <a href="https://github.com/hguo334/StudyBuddy/tree/218004a/scripts/cd">deployment checks</a>.
+    Reproduce the unit measurement with <code>npm run test:coverage -w apps/api -- --maxWorkers=2</code>. The integration and production suites are not included in the coverage figures above.</p>
+
+  <!-- 8 -->
+  <h2 id="deployment">8. Deployment and Delivery</h2>
+  <p>Google App Engine is the platform on which StudyBuddy runs. Application data is held in Firestore with MongoDB compatibility, while the note-search index relies on Cloud SQL for PostgreSQL and its pgvector extension. Runtime and instance settings are specified in the repository's App Engine configuration. PDF parsing exceeded the memory available on the smaller instance, prompting a move from F1 to F2. For local work, the offline generator allows teammates to exercise the flashcard and review flow without an OpenAI key.</p>
+  <p>Tests for pull requests are executed through GitHub Actions. On a push to main, the workflow stages the application, runs the unit and integration tests, boots the staged files, and applies database migrations via the Cloud SQL Auth Proxy. It then deploys a new version with no traffic and verifies its readiness against both databases before shifting traffic. Should the subsequent check on the live URL fail, the previous traffic split is restored. Authentication to Google Cloud is handled through Workload Identity Federation rather than a long-lived service account key, and the database connection settings, the JWT secret and the OpenAI key are injected at deployment time instead of being committed. Docker supports local database and test setup, whereas the production runtime is handled by App Engine.</p>
+  <p class="evidence"><strong>Delivery links:</strong>
+    <a href="https://project-5f5205e7-cbf0-43d8-a50.uc.r.appspot.com/">live application</a> ·
+    <a href="https://github.com/hguo334/StudyBuddy">repository</a> ·
+    <a href="https://github.com/hguo334/StudyBuddy/releases/tag/v2.0">v2.0 release</a> ·
+    <a href="https://github.com/hguo334/StudyBuddy/blob/v2.0/docs/INSTALL.md">installation guide</a> ·
+    <a href="https://github.com/hguo334/StudyBuddy/blob/v2.0/deploy/app.yaml">App Engine configuration</a> ·
+    <a href="https://github.com/hguo334/StudyBuddy/blob/v2.0/.github/workflows/cd.yml">deployment workflow</a>.</p>
+
+  <!-- 9 -->
+  <h2 id="challenges">9. Challenges and Innovations</h2>
+  <p><strong>Production behaved differently from local.</strong> Every feature passed locally, yet the first live run failed in four new ways. Firestore refused to create indexes, because its login lacked an index permission. App Engine's 384 MB F1 instance ran out of memory parsing PDFs, at 423 MB. Our OpenAI project couldn't access the default model, gpt-4o-mini. And newer models rejected a custom temperature. We didn't guess at causes: each deploy goes up first as a no-traffic test version, and we ran a scripted end-to-end check of all four MMFs against it and read its logs. Each failure then took one targeted fix: an index-admin role for the Firestore login, F2 instances, a model setting (gpt-5.6-luna), and removing temperature.</p>
+  <p><strong>Coordinating many parallel pull requests.</strong> Six teammates worked in parallel, and merges broke main twice. Once, a test PR was written before a teammate's model change and failed after both merged. Another time, an integration test depended on a package another PR hadn't added yet. Our CI blocks deploys on any failing test, so neither break reached users. We fixed them by updating the outdated test to the intended behavior and by merging work in dependency order. One stacked PR merged into its parent branch instead of main, so we re-landed it. Since then, we confirm each PR's target before merging.</p>
+  <p><strong>Trusting AI-written code.</strong> We used AI assistants heavily for code, tests and infrastructure, which made it easy to produce tests that pass but prove nothing. Our rule: a test counts only if deliberately breaking the code it protects makes it fail. Applying that rule surfaced a real bug. Our embeddings code built its results array with <code>Array(n)</code>, whose empty slots <code>.some()</code> skips, so missing OpenAI results crashed the code instead of producing a clear error.</p>
+
+  <h3>What sets our approach apart</h3>
+  <ul>
+    <li><strong>Answers grounded in the student's own notes, enforced in code.</strong> Flashcards and answers use a strict JSON schema, and the server drops any card that cites a page it wasn't given. Q&amp;A searches only the user's own course using pgvector, cites the source page, and answers "not found in your notes" when the material doesn't cover the question, instead of letting the model guess.</li>
+    <li><strong>Safe, keyless continuous deployment.</strong> Every merge to main runs the tests and applies database migrations through the Cloud SQL Auth Proxy. It then deploys a version with no traffic, checks <code>/ready</code> against both production databases, moves traffic over, and rolls back automatically if the live check fails. GitHub signs in to Google Cloud with Workload Identity Federation, so no service-account key exists anywhere, and secrets never enter the repository.</li>
+    <li><strong>White-box tests traced to code paths.</strong> Each test has an ID (W7.a, N3.e, …) tied to the branch it covers. Fake gcloud and curl commands let us test our deployment scripts' rollback logic without touching Google Cloud. One of those tests reproduces a real production bug, where a traffic share of 1.0 was compared to 1, so it can't come back.</li>
+    <li><strong>Demoable without paid APIs.</strong> An offline flashcard generator and demo sign-in let anyone run the full flashcard and review flow locally with no OpenAI key.</li>
+  </ul>
+
+  <!-- 10 -->
+  <h2 id="outcomes">10. Project Outcomes and Evaluation</h2>
+  <div class="table-wrap">
+  <table>
+    <caption>Table 4. Release status against the original features and objectives.</caption>
+    <thead><tr><th>Feature or objective</th><th>Status</th><th>Evidence and limitation</th></tr></thead>
+    <tbody>
+      <tr><td>MMF 1: Course library</td><td>Complete in v2.0</td><td>Supported files can be organized and browsed; demo identity is not suitable for private content.</td></tr>
+      <tr><td>MMF 2: AI flashcards</td><td>Complete for page ranges</td><td>Editable, cited drafts can become saved decks. Whole-document requests beyond 10 pages were not delivered.</td></tr>
+      <tr><td>MMF 3: Spaced review</td><td>Complete in v2.0</td><td>Ratings update review schedules; the dashboard shows cards due.</td></tr>
+      <tr><td>MMF 4: Ask notes</td><td>Complete in v2.0</td><td>Course-scoped retrieval supports page references and the fallback. Citations are a way to verify answers, not a guarantee of correctness.</td></tr>
+      <tr><td>Practice quizzes</td><td>Not done (stretch)</td><td>Not counted among the four shipped MMFs.</td></tr>
+      <tr><td>Reduce study setup and support retention</td><td>Partially evaluated</td><td>The upload-to-review flow works, but time savings and retention were not measured.</td></tr>
+      <tr><td>Explore grounded AI, document processing and design patterns</td><td>Demonstrated</td><td>Page-aware parsing, editable generation and retrieval were integrated; model accuracy was not independently measured.</td></tr>
+      <tr><td>Evaluate an agentic development workflow</td><td>Demonstrated, not benchmarked here</td><td>Parser fixtures provide checkable outputs; no controlled productivity comparison in this report section.</td></tr>
+      <tr><td>Deploy a reproducible team release</td><td>Complete for class demo</td><td><a href="https://github.com/hguo334/StudyBuddy/releases/tag/v2.0">v2.0 release</a> and automated staging checks; not a production-ready private study service.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The release achieved its principal aim: providing students with a single place in which to convert course materials into a study session. Every core feature shipped, yet the evidence is firmer on whether the workflow functions than on whether it improves learning. Tests verify matters such as preserved page numbers, saved deck behavior and review scheduling; they don't measure how much time students save or whether their scores improve. Cited answers, in the same way, allow students to check the source, but a valid citation doesn't establish that every explanation is correct.</p>
+  <p>AI proved most useful on tasks whose answers could be checked, for instance whether a parser preserved the page number in a known fixture. Splitting the parser work into planning, implementation and review made each handoff easier to inspect. What the evidence supports is the use of agents to draft code and tests within a clear boundary, not allowing an agent to judge whether its own work is good enough. The embedding regression illustrates why that distinction matters. The ten-page flashcard limit, name-based demo sign-in and absence of measured learning outcomes are the main constraints on what can be claimed for this release.</p>
+
+  <!-- 11 -->
+  <h2 id="future">11. Future Directions</h2>
+  <p>Version 2.0 delivered all four MMFs, but the release notes and our own evaluation (Section 10) list the limits that stand between a class demo and a tool students could trust with their own notes. The directions below follow from those findings, roughly in order of priority.</p>
+  <div class="table-wrap">
+  <table>
+    <caption>Table 11.1. Planned enhancements and the findings behind them.</caption>
+    <thead><tr><th>Direction</th><th>Finding</th><th>Next step</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Real user accounts</strong></td><td>The demo sign-in accepts any name, so two people who type the same name share one library.</td><td>OAuth sign-in through Google or Georgia Tech SSO; the existing JWT ownership checks stay as they are.</td></tr>
+      <tr><td><strong>Whole-document flashcards</strong></td><td>Generation is capped at 10 pages per request, and each range becomes its own deck.</td><td>A background job that generates ranges in turn and merges them into one deck. The hourly generation limit, now held in memory, moves to MongoDB so it survives restarts.</td></tr>
+      <tr><td><strong>Markdown citations</strong></td><td>A Markdown file is stored as a single page, so every citation points to page 1.</td><td>Split Markdown files on headings and cite the section.</td></tr>
+      <tr><td><strong>Practice quizzes</strong></td><td>The stretch goal was not built.</td><td>Reuse flashcard generation and its page-citation check, so quiz questions are grounded the same way.</td></tr>
+      <tr><td><strong>Measuring value</strong></td><td>Our tests show that the workflow works, not that it helps students (Section 10).</td><td>Score citation accuracy and the “not found” rate on a fixed question set, tune retrieval against it, and run a small study with classmates.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>Improving our use of AI tools</h4>
+  <ul>
+    <li><strong>Record the data we planned to.</strong> Logging elapsed time, prompt count and manual corrections in each PR would let the next project measure what Section 6 could only describe.</li>
+    <li><strong>Separate the reviewer from the author.</strong> Our proposal planned separate planner, coder and reviewer agents; an independent reviewer agent would check code it did not write. Mutation testing with StrykerJS would automate our rule that breaking the code must make its test fail.</li>
+    <li><strong>Put team rules where agents read them.</strong> Real-database tests for storage code and a base-branch check before merging stacked PRs belong in the repository's agent instruction files.</li>
+    <li><strong>Add a second model provider.</strong> A Gemini implementation behind the existing <code>QuestionAnswerProvider</code> and <code>FlashcardGenerator</code> interfaces would let us compare quality and cost, and keep the app working if a model is unavailable to our account, as the default model was in production.</li>
+  </ul>
+
+  <!-- 12 -->
+  <h2 id="contributions">12. Contributions</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Member</th><th>Contributions</th></tr></thead>
+    <tbody>
+      <tr><td>Christine</td><td>CI/CD and deployment, Repository setup</td></tr>
+      <tr><td>Joanne</td><td>MMF 4 (Ask Questions About Your Notes) implementation + testing</td></tr>
+      <tr><td>Ananya</td><td>MMF 3 (Spaced-Repetition Review) implementation + testing</td></tr>
+      <tr><td>Sanjjith</td><td>MMF 2 (AI-Generated Flashcards) implementation + testing</td></tr>
+      <tr><td>Eric</td><td>MMF 1 (Upload and Organize Course Material) implementation + testing</td></tr>
+    </tbody>
+  </table>
+  </div>
 </body>
 </html>
